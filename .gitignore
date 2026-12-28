@@ -48,6 +48,10 @@ next-env.d.ts
 /.granite/
 *.ait
 
+# apps-in-toss miniapp (Phase 2 — Vite CSR SPA)
+/miniapp/node_modules
+/miniapp/dist
+
 # OMC state
 /.omc/
 

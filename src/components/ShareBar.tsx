@@ -13,8 +13,12 @@ export default function ShareBar({ slug, ownerToken }: ShareBarProps) {
   const [copied, setCopied] = useState(false);
   // 앱인토스에서는 토스 공유 시트를 쓴다 (외부 링크 정책)
   const toss = useTossEnv();
-  const shareUrl =
-    typeof window !== "undefined" ? `${window.location.origin}/c/${slug}` : `/c/${slug}`;
+  // 앱인토스에서는 딥링크(intoss://)로 공유한다 — intoss-private://는 공유에 쓰지 않는다
+  const shareUrl = toss
+    ? `intoss://date-course?slug=${encodeURIComponent(slug)}`
+    : typeof window !== "undefined"
+      ? `${window.location.origin}/c/${slug}`
+      : `/c/${slug}`;
 
   async function copyLink() {
     try {
