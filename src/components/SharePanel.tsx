@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useTossEnv, tossShare } from "@/lib/toss-client";
 
 interface SharePanelProps {
   slug: string;
@@ -11,7 +12,13 @@ interface SharePanelProps {
 
 export default function SharePanel({ slug, token, title }: SharePanelProps) {
   const [copied, setCopied] = useState(false);
-  const shareUrl = typeof window !== "undefined" ? `${window.location.origin}/c/${slug}` : `/c/${slug}`;
+  const toss = useTossEnv();
+  // 앱인토스에서는 딥링크(intoss://)로 공유한다 — intoss-private://는 공유에 쓰지 않는다
+  const shareUrl = toss
+    ? `intoss://date-course?slug=${encodeURIComponent(slug)}`
+    : typeof window !== "undefined"
+      ? `${window.location.origin}/c/${slug}`
+      : `/c/${slug}`;
 
   async function copy() {
     try {
@@ -22,6 +29,12 @@ export default function SharePanel({ slug, token, title }: SharePanelProps) {
   }
 
   async function nativeShare() {
+    if (toss) {
+      try {
+        await tossShare(`${title} — 코스 골라줘! ${shareUrl}`);
+        return;
+      } catch {}
+    }
     if (navigator.share) {
       try {
         await navigator.share({ title, text: `${title} — 코스 골라줘!`, url: shareUrl });

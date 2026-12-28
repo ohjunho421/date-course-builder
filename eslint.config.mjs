@@ -15,6 +15,9 @@ const eslintConfig = defineConfig([
     // apps-in-toss build output
     "dist-appintoss/**",
     ".granite/**",
+    // apps-in-toss miniapp (빌드 산출물·의존성)
+    "miniapp/dist/**",
+    "miniapp/node_modules/**",
   ]),
 ]);
 
